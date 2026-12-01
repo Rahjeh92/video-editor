@@ -419,3 +419,6 @@ html[dir="rtl"] .f-big{animation-name:mqr}
   .stat{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}[data-reveal],[data-stagger]>*,.split .w>span,.hero .ch{opacity:1!important;transform:none!important}}
+
+.stat b,.cl-stats b,.sh i,.ring a i,.jy b{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .stat b,html[dir="rtl"] .cl-stats b{text-align:right}
