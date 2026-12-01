@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Brand Z · Zain Rahjeh</title>
+<meta name="description" content="Contact Zain Rahjeh for video editing, AI films, ads and freelance projects.">
+<meta name="theme-color" content="#08050f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Gochi+Hand&family=Space+Grotesk:wght@400;500;600;700&family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<main>
+
+<section class="phead">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="wrap contact" style="position:relative;z-index:2">
+    <div>
+      <span class="kicker" data-i="ct.k"></span>
+      <h1 data-ih="ct.h"></h1>
+      <p data-i="ct.p" style="color:var(--mute);font-size:18px"></p>
+      <div class="c-rows">
+        <div class="c-row">✉ <a id="mail" href="#"></a><button type="button" id="copy" data-i="ct.copy"></button></div>
+        <div class="c-row">⌖ <span data-i="ct.loc"></span></div>
+      </div>
+      <div class="socials">
+        <a id="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a id="mailto" href="#" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 6l10 7 10-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
+    </div>
+    <form class="panel cf" id="form" data-reveal="right">
+      <select name="topic" aria-label="Topic" id="topic"></select>
+      <input name="name" data-iph="ct.name" aria-label="Name">
+      <textarea name="msg" data-iph="ct.msg" aria-label="Message" required></textarea>
+      <button class="btn pri" type="submit" style="justify-self:start"><span data-i="ct.send"></span> ↗</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<script src="../shared/data.js" data-root="../"></script>
+<script src="../shared/kit.js"></script>
+<script src="js/i18n.js"></script>
+
+<script src="js/app.js"></script>
+<script src="js/render.js"></script>
+<script>
+(function(){
+const {B,esc,fmtV,imgAttr}=KIT, {t,$,$$,lang,withLang}=APP;
+
+const M=B.CONTACT.mail;
+$("#mail").textContent=M; $("#mail").href="mailto:"+M; $("#mailto").href="mailto:"+M; $("#li").href=B.CONTACT.linkedin;
+$("#topic").innerHTML=["ct.t1","ct.t2","ct.t3","ct.t4"].map(k=>`<option>${esc(t(k))}</option>`).join("");
+$("#copy").onclick=()=>{navigator.clipboard?.writeText(M).then(()=>{$("#copy").textContent=t("ct.copied");setTimeout(()=>$("#copy").textContent=t("ct.copy"),1600)})};
+$("#form").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
+  location.href=`mailto:${M}?subject=${encodeURIComponent(f.get("topic")+" · "+(f.get("name")||"Portfolio"))}&body=${encodeURIComponent(f.get("msg"))}`;});
+
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/glass.js"></script>
+<script>GLASS(document.getElementById("gl"),{count:"lite"});</script>
+</body>
+</html>

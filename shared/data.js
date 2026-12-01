@@ -1,4 +1,4 @@
-/* Brand Z shared portfolio data: used by /neon and /world. Edit content here once. */
+/* Brand Z shared portfolio data, used by the /neon site. Edit content here once. */
 (function(){
 /* E-bike Explorers: every episode and Short I edited (views checked Nov 2026) */
 const CLIENT = {name:"E-bike Explorers", handle:"@E-bikeExplorers-ajdj", url:"https://www.youtube.com/@E-bikeExplorers-ajdj",
@@ -240,6 +240,23 @@ const GEN = {
 
 Object.assign(CASE_POSTERS,{snowreel:GEN.snowreel,folsomreel:GEN.folsomreel,halloween:GEN.halloween,koblenz:GEN.koblenz,samurai:GEN.samurai});
 const ai=AI.find(v=>v.title==="Samurai"); if(ai) ai.poster=GEN.samurai;
+
+/* Dec 2026 · designed covers (Higgsfield) for every item that only had a raw frame */
+const CV=id=>"https://d2ol7oe51mr4n9.cloudfront.net/user_3IrrSqynDVdxZ5qM3JVmcxtW6qX/"+id+".webp";
+Object.assign(GEN,{
+  showreel:CV("4bdef05c-d8b5-4f52-9109-d014952c0a8c"), hfLogo:CV("f7f014f9-4407-4c7c-b57f-79d614556ac2"),
+  driftreel:CV("d599fea2-759f-4733-bdc6-3d242d68a07d"), driftfilm:CV("be0d0673-73a6-4b33-a069-dbc30febfba0"), lastgoodbye:CV("c292747b-c22b-428c-9f30-f2f62bcf04c1")
+});
+Object.assign(CASE_POSTERS,{reel:GEN.showreel,driftreel:GEN.driftreel,driftfilm:GEN.driftfilm,aifilms:GEN.lastgoodbye});
+const lg=AI.find(v=>v.title==="The Last Goodbye"); if(lg) lg.poster=GEN.lastgoodbye;
+const AD_COVERS={"Meta Ad · 01":"360f026e-43a3-472a-9090-138677e684e6","Meta Ad · 02":"182e87ea-6feb-4dcf-8f20-0643376cf93f","Lawn Care · 01":"6dace2c3-f6fe-41de-b5c2-eedfd7d33155","Lawn Care · 02":"9b8a6011-ff91-423d-ba4c-12bebe77c2bc","Reel · 01":"79fe05f7-326c-4ec1-a5b2-3dbd3863cb78","Meta Ad · 03":"ce3a1596-ccbc-49be-9dfa-e5e55dcec19d","Reel · 02":"116ec3ee-b4d3-400f-ba3e-4969a413ab12","Promotional Offer · 01":"7ecdd6af-18b7-4401-8ece-cdaeaea6b2f2"};
+ADS.forEach(a=>{ if(AD_COVERS[a.title]) a.poster=CV(AD_COVERS[a.title]); });
+
+/* Only the Shorts Zain chose to show, in his order, each with a designed cover */
+EBX_SHORTS.push({id:"7OjoUEeIlt0",v:1068,ep:"Snow Canyon",title:"We Weren't Ready for This Giant Flag"},{id:"bhMKSVDuZoM",v:881,ep:"Munich",title:"Munich Pro Tip: The Free Bathroom Hack"});
+const PICK=[["yFxnR23pLck","10fcf5f6-f584-4550-94c7-8424cc018265"],["f0pY1qrXu4A","334cc39f-af7d-41f5-91b3-eaf2683b3113"],["3QF2DrBBMoM","96450b65-5f48-46ed-a5f5-7aa70279038b"],["IQMZY3PbXdA","ac7d1ef2-ce8f-4768-9b5c-f8447dfd0088"],["HMJQ17dloiI","856f39f9-e171-4a86-b0dd-c4c3c1d38192"],["yjszjzb6_GE","c7bc663d-0167-43e6-b40b-0301c8fc1b8a"],["7OjoUEeIlt0","af0d0da4-aa7b-41c4-9003-7cf189d759a3"],["bhMKSVDuZoM","fa72cc16-aed8-4efc-b549-71c176a97c2f"],["1B19BQcNIUA","283d44a6-ab5e-4f1a-8b77-50340c33c0a6"]];
+const picked=PICK.map(([id,c])=>Object.assign(EBX_SHORTS.find(s=>s.id===id),{cover:CV(c)}));
+EBX_SHORTS.length=0; EBX_SHORTS.push(...picked); SHORTS.length=0; SHORTS.push(...picked);
 /* paths in this file are relative to the repo root; fix them for pages in subfolders */
 const ROOT=(document.currentScript&&document.currentScript.dataset.root)||"../";
 const fix=p=>typeof p==="string"&&p.startsWith("assets/")?ROOT+p:p;

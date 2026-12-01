@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project | Brand Z · Zain Rahjeh</title>
+<meta name="description" content="Project case file by Zain Rahjeh.">
+<meta name="theme-color" content="#08050f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Gochi+Hand&family=Space+Grotesk:wght@400;500;600;700&family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<main>
+
+<div class="wrap">
+  <section class="pj-hero">
+    <div class="pj-cover" id="cover" data-reveal="zoom"></div>
+    <div class="pj-title"><p class="k-cats" id="cats"></p><h1 id="title"></h1><p class="line" id="line"></p><div class="media" id="media"></div></div>
+  </section>
+  <section class="pj-body">
+    <div id="body" data-reveal></div>
+    <dl class="facts" id="facts" data-stagger></dl>
+  </section>
+  <nav class="pj-nav" id="pjnav" aria-label="More projects"></nav>
+  <p style="margin-top:28px"><a class="link" href="work.html"><span class="arr">←</span> <span data-i="p.back"></span></a></p>
+</div>
+</main>
+
+<script src="../shared/data.js" data-root="../"></script>
+<script src="../shared/kit.js"></script>
+<script src="js/i18n.js"></script>
+
+<script src="js/app.js"></script>
+<script src="js/render.js"></script>
+<script>
+(function(){
+const {B,esc,fmtV,imgAttr}=KIT, {t,$,$$,lang,withLang}=APP;
+
+const k=new URLSearchParams(location.search).get("k"); const i=Math.max(0,B.CASES.findIndex(c=>c.key===k)); const c=B.CASES[i];
+document.title=c.title+" | Brand Z · Zain Rahjeh";
+$("#cover").dataset.img=JSON.stringify(KIT.casePoster(c));
+$("#cats").innerHTML=c.cats.map(x=>`<span>${esc(APP.catLabel(x))}</span>`).join("");
+$("#title").textContent=c.title; $("#line").textContent=APP.caseLine(c);
+$("#media").innerHTML=(c.media||[]).map(m=>`<a class="btn pri" href="${esc(KIT.mediaUrl(m))}" target="_blank" rel="noopener noreferrer" data-cursor="PLAY"><span class="pl"></span>${esc(lang==="en"?(m.label||"Watch"):t("p.watch"))} ↗</a>`).join("");
+const isClient=c.client===B.CLIENT.name;
+$("#facts").innerHTML=`<div><dt>${t(isClient?"p.client":"p.project")}</dt><dd>${isClient?`<a href="${withLang("client.html")}">${esc(c.client)} →</a>`:esc(c.client)}</dd></div><div><dt>${t("p.format")}</dt><dd>${esc(c.format)}</dd></div><div><dt>${t("p.tools")}</dt><dd>${esc(c.tools)}</dd></div>`;
+const note=t("p.note");
+$("#body").innerHTML=(note?`<p class="pj-note" lang="en">${esc(note)}</p>`:"")+`<div lang="en" dir="ltr" style="text-align:${lang==="ar"?"left":"start"}">`+
+ (c.brief?`<h3>${t("p.brief")}</h3><p>${esc(c.brief)}</p>`:"")+(c.challenge?`<h3>${t("p.challenge")}</h3><p>${esc(c.challenge)}</p>`:"")+
+ (c.did&&c.did.length?`<h3>${t("p.did")}</h3><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`:"")+(c.result?`<h3>${t("p.result")}</h3><p>${esc(c.result)}</p>`:"")+`</div>`;
+const prev=B.CASES[(i-1+B.CASES.length)%B.CASES.length], next=B.CASES[(i+1)%B.CASES.length];
+const nv=(x,l)=>`<a href="${withLang("project.html?k="+x.key)}" data-img="${imgAttr(KIT.casePoster(x))}" data-cursor="VIEW"><small>${t(l)}</small><b>${esc(x.title)}</b></a>`;
+$("#pjnav").innerHTML=nv(prev,"p.prev")+nv(next,"p.next");
+
+})();
+</script>
+</body>
+</html>

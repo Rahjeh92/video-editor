@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Lab | Brand Z · Zain Rahjeh</title>
+<meta name="description" content="AI films by Zain Rahjeh: Shadow Run, Samurai, The Last Goodbye and more, edited like cinema.">
+<meta name="theme-color" content="#08050f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Gochi+Hand&family=Space+Grotesk:wght@400;500;600;700&family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<main>
+<section class="phead">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="wrap" style="position:relative;z-index:2">
+    <span class="kicker" data-i="ai.k"></span>
+    <h1 data-ih="ai.h" data-split></h1>
+    <p data-i="ai.p" data-reveal></p>
+  </div>
+</section>
+<div class="wrap">
+  <section class="sec" style="padding-top:10px"><div class="films" id="films" data-stagger></div></section>
+  <section class="sec">
+    <div class="sec-h"><h2 data-ih="ai.how" data-split></h2></div>
+    <div class="steps" data-stagger>
+      <div class="step"><b data-i="ai.s1"></b><p data-i="ai.s1p"></p></div>
+      <div class="step"><b data-i="ai.s2"></b><p data-i="ai.s2p"></p></div>
+      <div class="step"><b data-i="ai.s3"></b><p data-i="ai.s3p"></p></div>
+      <div class="step"><b data-i="ai.s4"></b><p data-i="ai.s4p"></p></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="sec-h"><h2 data-i="ai.more" class="marker"></h2></div>
+    <div class="grid" id="more" data-stagger></div>
+  </section>
+</div>
+</main>
+
+<script src="../shared/data.js" data-root="../"></script>
+<script src="../shared/kit.js"></script>
+<script src="js/i18n.js"></script>
+
+<script src="js/app.js"></script>
+<script src="js/render.js"></script>
+<script>
+(function(){
+const {B,esc,fmtV,imgAttr}=KIT, {t,$,$$,lang,withLang}=APP;
+
+const films=[["shadow","Cyberpunk Film"],["samurai","Samurai"],["aifilms","The Last Goodbye"],["explainer","UNI eCard"]];
+$("#films").innerHTML=films.map(([k,ai])=>{const c=B.CASES.find(x=>x.key===k), a=B.AI.find(x=>x.title===ai)||{};
+  const img=[a.poster,...KIT.casePoster(c)].filter(Boolean);
+  return `<a class="film" href="${withLang("project.html?k="+c.key)}" data-tilt="5" data-cursor="VIEW" data-img="${imgAttr(img)}"><div class="in"><div><h3>${esc(c.title.split(" · ")[0])}</h3><small>${esc(a.tags||APP.caseLine(c))}</small></div><span class="play" aria-hidden="true"></span></div></a>`;}).join("");
+$("#more").innerHTML=["koblenz","reel"].map(k=>RENDER.caseCard(B.CASES.find(c=>c.key===k))).join("");
+
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/glass.js"></script>
+<script>GLASS(document.getElementById("gl"),{count:"lite"});</script>
+</body>
+</html>

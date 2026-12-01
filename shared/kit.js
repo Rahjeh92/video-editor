@@ -1,4 +1,4 @@
-/* Brand Z shared helpers for /neon and /world (needs shared/data.js first). */
+/* Brand Z shared helpers for the /neon site (needs shared/data.js first). */
 (function(){
   const B = window.BZ;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

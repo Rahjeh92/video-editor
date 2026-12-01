@@ -111,9 +111,12 @@ The Color Grading section includes a three-channel RGB parade below the LOG-styl
 
 The **E-bike Explorers** button (Long form and Shorts sections, and inside related case files) opens a client page with every episode and Short I edited for the channel, most watched first. Edit the lists in `EBX_LONG` and `EBX_SHORTS` in `index.html`.
 
-## Two new designs (Dec 2026)
+## Neon site (Dec 2026) · `/neon/`
 
-- `/neon/`: neon graffiti style with a cartoon Zain, glass 3D shapes (three.js).
-- `/world/`: 3D rooftop scene with floating glass cards, journey timeline and a lo-fi "Currently Editing" player.
+A multi-page version in a neon graffiti style with a cartoon Zain, 3D glass shapes (three.js), a 3D Shorts carousel, page transitions, a custom cursor and scroll animations.
 
-Both read all content from `shared/data.js` (projects, clients, Shorts, ads, thumbnails), so edit content there once. Character art and new covers were generated with Higgsfield.
+- Pages: `index` (home), `work` (all projects with filters), `project.html?k=<key>` (case file), `client` (E-bike Explorers), `ai` (AI Lab), `ads` (ads and thumbnails), `about`, `contact`.
+- Languages: English, Arabic (right to left) and German. Switch with EN / ع / DE in the header, or add `?lang=ar` / `?lang=de` to any link. UI text lives in `neon/js/i18n.js`.
+- Content comes from `shared/data.js`. The Shorts shown are only the ones listed in `PICK` there, each with a designed cover.
+- Tool tiles use the original brand marks (Simple Icons, plus Canva and Higgsfield marks) in `neon/js/tools.js`.
+- Covers, character art and the showreel key art were generated with Higgsfield.

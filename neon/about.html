@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Brand Z · Zain Rahjeh</title>
+<meta name="description" content="About Zain Rahjeh, video editor and AI creator in Koblenz, Germany, founder of Brand Z.">
+<meta name="theme-color" content="#08050f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Gochi+Hand&family=Space+Grotesk:wght@400;500;600;700&family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<main>
+
+<section class="phead" style="padding-bottom:20px">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="wrap about" style="position:relative;z-index:2">
+    <div class="about-art" data-reveal="left"><span class="tag" data-ih="ab.tag"></span><img id="aboutImg" alt="Cartoon of Zain editing a video on a laptop with headphones" width="1200" height="896"></div>
+    <div>
+      <span class="kicker" data-i="ab.k"></span>
+      <h1 data-ih="ab.h" data-split style="font-family:var(--marker);font-weight:400;font-size:clamp(48px,7vw,96px);line-height:1;margin:8px 0 10px"></h1>
+      <p data-i="ab.p1" data-reveal></p><p data-i="ab.p2" data-reveal></p>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <section class="sec">
+    <div class="sec-h"><h2 data-ih="ab.jH" data-split></h2></div>
+    <div class="journey" data-stagger>
+      <div class="jy"><b data-i="ab.j1y"></b><p data-i="ab.j1"></p></div>
+      <div class="jy"><b data-i="ab.j2y"></b><p data-i="ab.j2"></p></div>
+      <div class="jy"><b data-i="ab.j3y"></b><p data-i="ab.j3"></p></div>
+      <div class="jy"><b data-i="ab.j4y"></b><p data-i="ab.j4"></p></div>
+      <div class="jy"><b data-i="ab.j5y"></b><p data-i="ab.j5"></p></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="panel tools-panel" data-reveal>
+      <div class="sec-h"><h2 data-ih="tools.h"></h2><div class="creative" data-ih="tools.mode"></div></div>
+      <div class="tools" id="tools" data-stagger></div>
+    </div>
+  </section>
+  <div class="motto" data-i="ab.motto" data-reveal="zoom"></div>
+</div>
+</main>
+
+<script src="../shared/data.js" data-root="../"></script>
+<script src="../shared/kit.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/app.js"></script>
+<script src="js/render.js"></script>
+<script>
+(function(){
+const {B,esc,fmtV,imgAttr}=KIT, {t,$,$$,lang,withLang}=APP;
+
+$("#aboutImg").src=B.GEN.zainNeonDesk;
+$("#tools").innerHTML=RENDER.tools();
+
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/glass.js"></script>
+<script>GLASS(document.getElementById("gl"),{count:"lite"});</script>
+</body>
+</html>

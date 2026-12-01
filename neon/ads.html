@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ads & Design | Brand Z · Zain Rahjeh</title>
+<meta name="description" content="Reel ads, paid-social creatives and YouTube thumbnails by Zain Rahjeh.">
+<meta name="theme-color" content="#08050f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Gochi+Hand&family=Space+Grotesk:wght@400;500;600;700&family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<main>
+<section class="phead">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="wrap" style="position:relative;z-index:2">
+    <span class="kicker" data-i="ads.k"></span>
+    <h1 data-ih="ads.h" data-split></h1>
+    <p data-i="ads.p" data-reveal></p>
+    <p style="margin-top:22px"><a class="btn gho" id="adsFolder" href="#" target="_blank" rel="noopener"><span data-i="ads.folder"></span> ↗</a></p>
+  </div>
+</section>
+<div class="wrap">
+  <section class="sec" style="padding-top:10px"><div class="ads" id="ads" data-stagger></div></section>
+  <section class="sec">
+    <div class="sec-h"><h2 data-i="ads.thH" class="marker" data-split></h2><div><p data-i="ads.thP"></p><a class="link" id="thFolder" href="#" target="_blank" rel="noopener"><span data-i="ads.gallery"></span> ↗</a></div></div>
+    <div class="thumbs" id="thumbs" data-stagger></div>
+  </section>
+</div>
+</main>
+
+<script src="../shared/data.js" data-root="../"></script>
+<script src="../shared/kit.js"></script>
+<script src="js/i18n.js"></script>
+
+<script src="js/app.js"></script>
+<script src="js/render.js"></script>
+<script>
+(function(){
+const {B,esc,fmtV,imgAttr}=KIT, {t,$,$$,lang,withLang}=APP;
+
+$("#adsFolder").href=`https://drive.google.com/drive/folders/${B.FOLDERS.ads}`;
+$("#thFolder").href=`https://drive.google.com/drive/folders/${B.FOLDERS.thumbs}`;
+$("#ads").innerHTML=B.ADS.map(RENDER.adCard).join("");
+$("#thumbs").innerHTML=B.THUMBNAILS.map(v=>`<a class="tn" href="https://drive.google.com/file/d/${v.id}/view" target="_blank" rel="noopener" aria-label="${esc(v.title)}" data-cursor="VIEW" data-img="${imgAttr([v.image])}"></a>`).join("");
+
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/glass.js"></script>
+<script>GLASS(document.getElementById("gl"),{count:"lite"});</script>
+</body>
+</html>
