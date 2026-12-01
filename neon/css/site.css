@@ -142,20 +142,20 @@ html[lang="ar"] .hero h1{line-height:1.1}
 .scroll i:after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:3px;background:#fff;animation:wheel 1.6s infinite}
 @keyframes wheel{to{transform:translateY(10px);opacity:0}}
 .hero-right{position:relative;height:min(660px,74vh);display:flex;align-items:flex-end;justify-content:center;perspective:900px}
-.avatar-wrap{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;transform-style:preserve-3d;transition:transform .2s linear}
-.avatar{position:relative;height:100%;max-height:660px;width:auto;object-fit:contain;filter:drop-shadow(0 0 40px rgba(155,60,255,.55));z-index:2;transform:translateZ(40px);animation:bob 6s ease-in-out infinite}
+.avatar-wrap{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;transition:transform .2s linear}
+.avatar{position:relative;height:100%;max-height:660px;width:auto;object-fit:contain;filter:drop-shadow(0 0 40px rgba(155,60,255,.55));z-index:2;animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{translate:0 -10px}}
-.avatar-ring{position:absolute;bottom:4%;left:50%;width:82%;aspect-ratio:1;transform:translateX(-50%) translateZ(-30px);border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(155,60,255,.6),rgba(46,197,255,.18) 45%,transparent 68%);z-index:1;animation:pulse 5s ease-in-out infinite}
+.avatar-ring{position:absolute;bottom:4%;left:50%;width:82%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(155,60,255,.6),rgba(46,197,255,.18) 45%,transparent 68%);z-index:1;animation:pulse 5s ease-in-out infinite}
 .orbit{position:absolute;bottom:10%;left:50%;width:96%;aspect-ratio:1;border:2px dashed rgba(199,125,255,.35);border-radius:50%;transform:translateX(-50%) rotateX(72deg);animation:spin 18s linear infinite;z-index:1}
 .orbit:before,.orbit:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--lime);box-shadow:0 0 18px var(--lime);top:-8px;left:50%}
 .orbit:after{background:var(--blue);box-shadow:0 0 18px var(--blue);top:auto;bottom:-8px}
 @keyframes spin{to{transform:translateX(-50%) rotateX(72deg) rotateZ(360deg)}}
 @keyframes pulse{50%{opacity:.7;scale:1.05}}
-.bubble{position:absolute;z-index:3;top:3%;inset-inline-start:-2%;background:#fff;color:#14051f;font-family:var(--marker);font-size:clamp(16px,1.6vw,22px);line-height:1.1;padding:20px 24px;border-radius:50%;transform:rotate(-8deg);box-shadow:0 0 0 4px #14051f,0 0 30px rgba(255,255,255,.35);text-align:center;width:min(230px,42vw);animation:pop .8s 1.2s var(--ease) both}
+.bubble{position:absolute;z-index:3;top:3%;left:-2%;background:#fff;color:#14051f;font-family:var(--marker);font-size:clamp(16px,1.6vw,22px);line-height:1.1;padding:20px 24px;border-radius:50%;transform:rotate(-8deg);box-shadow:0 0 0 4px #14051f,0 0 30px rgba(255,255,255,.35);text-align:center;width:min(230px,42vw);animation:pop .8s 1.2s var(--ease) both}
 .bubble:after{content:"";position:absolute;right:16%;bottom:-16px;border:12px solid transparent;border-top:20px solid #fff;transform:rotate(-24deg)}
 @keyframes pop{from{transform:rotate(-8deg) scale(0)}}
-.side-note{position:absolute;inset-inline-end:-6px;bottom:16%;z-index:3;font-family:var(--marker);color:var(--pink);font-size:clamp(18px,1.8vw,26px);line-height:1;transform:rotate(-12deg);text-shadow:0 0 14px rgba(255,79,216,.6)}
-.note{position:absolute;font-family:var(--hand);font-size:22px;line-height:1.05;color:#fff;transform:rotate(-8deg);text-align:center;inset-inline-end:4%;bottom:-6px}
+.side-note{position:absolute;right:-6px;bottom:16%;text-align:center;z-index:3;font-family:var(--marker);color:var(--pink);font-size:clamp(18px,1.8vw,26px);line-height:1;transform:rotate(-12deg);text-shadow:0 0 14px rgba(255,79,216,.6)}
+.note{position:absolute;font-family:var(--hand);font-size:22px;line-height:1.05;color:#fff;transform:rotate(-8deg);text-align:center;right:4%;bottom:-6px}
 .doodle{position:absolute;z-index:3;pointer-events:none;animation:float 5s ease-in-out infinite}
 .doodle:nth-of-type(2n){animation-delay:-2s}
 @keyframes float{50%{translate:0 -12px;rotate:8deg}}
@@ -393,7 +393,7 @@ html[dir="rtl"] .f-big{animation-name:mqr}
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:1fr;min-height:auto;gap:0}
   .hero-right{height:min(54vh,470px);order:-1}
-  .bubble{inset-inline-start:0;top:0}
+  .bubble{left:0;top:0}
   .note{display:none}
   .reel,.about,.contact,.cl-top,.pj-body{grid-template-columns:1fr}
   .sticky{display:none}
@@ -425,3 +425,4 @@ html[dir="rtl"] .stat b,html[dir="rtl"] .cl-stats b{text-align:right}
 
 /* hero note: same style, lime color */
 .side-note{color:var(--lime);text-shadow:0 0 14px rgba(212,255,46,.55)}
+html[lang="ar"] .side-note,html[lang="ar"] .note,html[lang="ar"] .bubble{line-height:1.35}
