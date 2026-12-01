@@ -110,3 +110,10 @@ The Color Grading section includes a three-channel RGB parade below the LOG-styl
 ## Client page
 
 The **E-bike Explorers** button (Long form and Shorts sections, and inside related case files) opens a client page with every episode and Short I edited for the channel, most watched first. Edit the lists in `EBX_LONG` and `EBX_SHORTS` in `index.html`.
+
+## Two new designs (Dec 2026)
+
+- `/neon/`: neon graffiti style with a cartoon Zain, glass 3D shapes (three.js).
+- `/world/`: 3D rooftop scene with floating glass cards, journey timeline and a lo-fi "Currently Editing" player.
+
+Both read all content from `shared/data.js` (projects, clients, Shorts, ads, thumbnails), so edit content there once. Character art and new covers were generated with Higgsfield.
