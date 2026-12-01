@@ -1,4 +1,4 @@
-/* Brand Z shared portfolio data, used by the /neon site. Edit content here once. */
+/* Brand Z shared portfolio data, used by the site. Edit content here once. */
 (function(){
 /* E-bike Explorers: every episode and Short I edited (views checked Nov 2026) */
 const CLIENT = {name:"E-bike Explorers", handle:"@E-bikeExplorers-ajdj", url:"https://www.youtube.com/@E-bikeExplorers-ajdj",
@@ -258,7 +258,7 @@ const PICK=[["yFxnR23pLck","10fcf5f6-f584-4550-94c7-8424cc018265"],["f0pY1qrXu4A
 const picked=PICK.map(([id,c])=>Object.assign(EBX_SHORTS.find(s=>s.id===id),{cover:CV(c)}));
 EBX_SHORTS.length=0; EBX_SHORTS.push(...picked); SHORTS.length=0; SHORTS.push(...picked);
 /* paths in this file are relative to the repo root; fix them for pages in subfolders */
-const ROOT=(document.currentScript&&document.currentScript.dataset.root)||"../";
+const ROOT=(document.currentScript&&document.currentScript.dataset.root)||"./";
 const fix=p=>typeof p==="string"&&p.startsWith("assets/")?ROOT+p:p;
 for(const k in CASE_POSTERS) CASE_POSTERS[k]=fix(CASE_POSTERS[k]);
 [AI,THUMBNAILS,ADS].forEach(arr=>arr.forEach(o=>{ if(o.poster) o.poster=fix(o.poster); if(o.image) o.image=fix(o.image); }));
