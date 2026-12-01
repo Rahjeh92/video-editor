@@ -534,7 +534,7 @@ hydrate(); initModal(); reveal();
   envScene.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
   const pm=new THREE.PMREMGenerator(R); S.environment=pm.fromScene(envScene,.04).texture;
   S.add(new THREE.AmbientLight(0xffffff,.7)); const L=new THREE.PointLight(0xc77dff,3,40); L.position.set(4,4,6); S.add(L); const L2=new THREE.PointLight(0x2ec5ff,2.4,40); L2.position.set(-6,-2,5); S.add(L2); const L3=new THREE.PointLight(0xff4fd8,1.6,30); L3.position.set(0,6,2); S.add(L3);
-  const glass=(hex)=>new THREE.MeshPhysicalMaterial({color:hex,emissive:hex,emissiveIntensity:.32,metalness:.1,roughness:.12,transmission:.45,thickness:1.4,ior:1.5,clearcoat:1,clearcoatRoughness:.04,transparent:true,opacity:.88,envMapIntensity:2.2});
+  const glass=(hex)=>new THREE.MeshPhysicalMaterial({color:hex,emissive:hex,emissiveIntensity:.6,metalness:.05,roughness:.15,transmission:.35,thickness:1.4,ior:1.5,clearcoat:1,clearcoatRoughness:.04,transparent:true,opacity:.86,envMapIntensity:.9});
   const items=[];
   const add=(geo,hex,x,y,z,s)=>{const m=new THREE.Mesh(geo,glass(hex)); m.position.set(x,y,z); m.scale.setScalar(s); m.userData={x,y,r:Math.random()*6,sp:.25+Math.random()*.35}; S.add(m); items.push(m); return m;};
   const box=new THREE.BoxGeometry(1,1,1,1,1,1);
