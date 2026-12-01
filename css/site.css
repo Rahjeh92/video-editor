@@ -424,5 +424,6 @@ html[dir="rtl"] .f-big{animation-name:mqr}
 html[dir="rtl"] .stat b,html[dir="rtl"] .cl-stats b{text-align:right}
 
 /* hero note: same style, lime color */
-.side-note{color:var(--lime);text-shadow:0 0 14px rgba(212,255,46,.55)}
+.side-note{color:var(--lime);text-shadow:2px 2px 0 #08050f,-2px -2px 0 #08050f,2px -2px 0 #08050f,-2px 2px 0 #08050f,0 0 14px rgba(212,255,46,.5)}
+.note{text-shadow:2px 2px 0 #08050f,-2px -2px 0 #08050f,2px -2px 0 #08050f,-2px 2px 0 #08050f}
 html[lang="ar"] .side-note,html[lang="ar"] .note,html[lang="ar"] .bubble{line-height:1.35}
