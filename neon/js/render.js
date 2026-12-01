@@ -27,7 +27,7 @@ function tools(){
 /* 3D rotating ring of Shorts covers: drag, arrows, auto spin */
 function ring(el,stage,list,ctl={}){
   const n=list.length, step=360/n;
-  el.innerHTML=list.map((v,i)=>`<a href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener noreferrer" data-cursor="PLAY" draggable="false" data-img="${imgAttr([v.cover,...ytShort(v.id)].filter(Boolean))}" aria-label="${esc(v.title)}"><i>${fmtV(v.v)} ${esc(t("views"))}</i><b>${esc(v.title)}</b></a>`).join("");
+  el.innerHTML=list.map((v,i)=>`<a href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener noreferrer" data-cursor="PLAY" draggable="false" data-img="${imgAttr([v.cover,...ytShort(v.id)].filter(Boolean))}" aria-label="${esc(v.title)}"><i>${fmtV(v.v)} ${esc(t("views"))}</i></a>`).join("");
   const items=[...el.children];
   let rot=0, target=0, drag=null, moved=0, idle=0, R=0;
   const radius=()=>Math.round((el.offsetWidth/2)/Math.tan(Math.PI/n))+40;
