@@ -423,7 +423,6 @@ html[dir="rtl"] .f-big{animation-name:mqr}
 .stat b,.cl-stats b,.sh i,.ring a i,.jy b{direction:ltr;unicode-bidi:isolate}
 html[dir="rtl"] .stat b,html[dir="rtl"] .cl-stats b{text-align:right}
 
-/* readable hero notes on top of the avatar */
-.side-note,.note{color:var(--lime);background:rgba(8,5,15,.82);border:2px solid var(--lime);border-radius:14px;padding:10px 14px;text-shadow:none;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 18px rgba(212,255,46,.25);backdrop-filter:blur(4px)}
-.note{color:#fff;border-color:var(--pur2);box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 18px rgba(155,60,255,.35)}
-@media (max-width:860px){.side-note{bottom:8%;inset-inline-end:2%;font-size:16px;padding:8px 11px}}
+/* readable hero notes on top of the avatar: same style, stronger color */
+.side-note{color:var(--lime);text-shadow:2px 2px 0 #08050f,-2px -2px 0 #08050f,2px -2px 0 #08050f,-2px 2px 0 #08050f,0 0 14px rgba(212,255,46,.5)}
+.note{text-shadow:2px 2px 0 #08050f,-2px -2px 0 #08050f,2px -2px 0 #08050f,-2px 2px 0 #08050f}
