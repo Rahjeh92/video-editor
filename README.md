@@ -116,7 +116,7 @@ The **E-bike Explorers** button (Long form and Shorts sections, and inside relat
 A multi-page version in a neon graffiti style with a cartoon Zain, 3D glass shapes (three.js), a 3D Shorts carousel, page transitions, a custom cursor and scroll animations.
 
 - Pages: `index` (home), `work` (all projects with filters), `project.html?k=<key>` (case file), `client` (E-bike Explorers), `ai` (AI Lab), `ads` (ads and thumbnails), `about`, `contact`.
-- Languages: English, Arabic (right to left) and German. Switch with EN / ع / DE in the header, or add `?lang=ar` / `?lang=de` to any link. UI text lives in `neon/js/i18n.js`.
+- Languages: English by default, German automatically for visitors in a German time zone, plus Arabic (right to left). Switch with EN / ع / DE in the header, or add `?lang=ar` / `?lang=de` to any link. UI text lives in `neon/js/i18n.js`.
 - Content comes from `shared/data.js`. The Shorts shown are only the ones listed in `PICK` there, each with a designed cover.
 - Tool tiles use the original brand marks (Simple Icons, plus Canva and Higgsfield marks) in `neon/js/tools.js`.
 - Covers, character art and the showreel key art were generated with Higgsfield.

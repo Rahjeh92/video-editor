@@ -4,13 +4,15 @@ const LANGS=[["en","EN"],["ar","ع"],["de","DE"]];
 const PAGES=[["index.html","nav.home"],["work.html","nav.work"],["client.html","nav.clients"],["ai.html","nav.ai"],["ads.html","nav.ads"],["about.html","nav.about"],["contact.html","nav.contact"]];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const qs=new URLSearchParams(location.search);
-let lang=qs.get("lang")||store.get("bz-lang")||"en"; if(!window.I18N[lang]) lang="en";
-store.set("bz-lang",lang);
+/* Default English. Visitors in Germany (German time zone) get German, unless they chose a language themselves. */
+const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){return ""}})();
+const auto=/^Europe\/(Berlin|Busingen)$/.test(tz)?"de":"en";
+let lang=qs.get("lang")||store.get("bz-lang-choice")||auto; if(!window.I18N[lang]) lang="en";
 const D=window.I18N[lang], EN=window.I18N.en;
 const t=k=>D[k]??EN[k]??k;
 const html=document.documentElement; html.lang=lang; html.dir=lang==="ar"?"rtl":"ltr";
 const here=(location.pathname.split("/").pop()||"index.html");
-const withLang=href=>{ if(lang==="en"||!href||/^(https?:|mailto:|#)/.test(href)) return href; const [p,h]=href.split("#"); return p+(p.includes("?")?"&":"?")+"lang="+lang+(h!==undefined?"#"+h:""); };
+const withLang=href=>{ if(lang===auto||!href||/^(https?:|mailto:|#)/.test(href)) return href; const [p,h]=href.split("#"); return p+(p.includes("?")?"&":"?")+"lang="+lang+(h!==undefined?"#"+h:""); };
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -42,7 +44,7 @@ $$("a[href]").forEach(a=>{const h=a.getAttribute("href"); if(/\.html/.test(h)) a
 
 /* language switch */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]"); if(!b||b.dataset.lang===lang) return;
-  store.set("bz-lang",b.dataset.lang); const u=new URL(location.href); u.searchParams.set("lang",b.dataset.lang); go(u.toString(),e);});
+  store.set("bz-lang-choice",b.dataset.lang); const u=new URL(location.href); u.searchParams.set("lang",b.dataset.lang); go(u.toString(),e);});
 
 /* header: scrolled + hide on scroll down */
 const hdr=$("#hdr"); let lastY=0;
