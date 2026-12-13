@@ -151,7 +151,7 @@ if(!reduce && matchMedia("(hover:hover)").matches){
   /* runs only while something moves: no endless animation loop */
   let mx=0,my=0,cx=0,cy=0,run=false;
   const tick=()=>{ cx+=(mx-cx)*.1; cy+=(my-cy)*.1; const sy=Math.min(scrollY,innerHeight);
-    scene.style.transform=`translate3d(${-cx*18}px,${-cy*12+sy*.18}px,0) scale(1.06)`;
+    scene.style.transform=`translate3d(${-cx*18}px,${-cy*12+sy*.18}px,0) scale(1.02)`;
     floats.forEach(f=>{const d=+f.dataset.depth||1; f.style.setProperty("--px",`${cx*26*d}px`); f.style.setProperty("--py",`${cy*18*d-sy*.12*d}px`);});
     if(Math.abs(mx-cx)>.0006||Math.abs(my-cy)>.0006) requestAnimationFrame(tick); else run=false; };
   const kick=()=>{ if(!run){run=true;requestAnimationFrame(tick);} };
