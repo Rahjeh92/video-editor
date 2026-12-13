@@ -37,13 +37,14 @@ function ring(el,stage,list,ctl={}){
   addEventListener("pointermove",e=>{if(!drag) return; const dx=e.clientX-drag.x; moved=Math.max(moved,Math.abs(dx)); target=drag.r+dx*.35;});
   addEventListener("pointerup",()=>{ if(drag){ target=Math.round(target/step)*step; drag=null; idle=performance.now(); } });
   el.addEventListener("click",e=>{ if(moved>6){e.preventDefault();e.stopPropagation();} },true);
-  stage.addEventListener("pointerenter",()=>idle=performance.now()+1e9); stage.addEventListener("pointerleave",()=>idle=performance.now());
+  /* pause only while the pointer is on a card; everywhere else the ring keeps spinning */
+  let hov=false; items.forEach(a=>{a.addEventListener("pointerenter",()=>hov=true); a.addEventListener("pointerleave",()=>{hov=false; idle=performance.now()-2000;});});
   ctl.prev&&(ctl.prev.onclick=()=>{target+=step;idle=performance.now();});
   ctl.next&&(ctl.next.onclick=()=>{target-=step;idle=performance.now();});
   addEventListener("resize",place); place();
   let vis=true; if("IntersectionObserver" in window) new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(stage);
   (function loop(now){ requestAnimationFrame(loop); if(!vis) return;
-    if(!drag&&!reduce&&now-idle>2500) target-=.12;
+    if(!drag&&!reduce&&!hov&&now-idle>2500) target-=.12;
     rot+=(target-rot)*.08; el.style.transform=`translateZ(${-R}px) rotateY(${rot}deg)`;
   })(0);
 }
