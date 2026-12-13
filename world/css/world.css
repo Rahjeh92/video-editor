@@ -481,7 +481,7 @@ html[lang="ar"] .kicker{font-size:14px;letter-spacing:0;font-family:var(--body);
 
 /* ---------- world hero: the rooftop scene, floating glass cards, journey bar, lo-fi widget ---------- */
 .w-hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;padding:0}
-.w-scene{position:absolute;inset:76px 0 0 0;contain:paint;z-index:-2;background:#0b0f18 center top/cover no-repeat;box-shadow:inset 0 70px 60px -30px #07090f;transform:scale(1.02);will-change:transform}
+.w-scene{position:absolute;inset:76px 0 0 0;contain:paint;z-index:-2;background:#07090f right top/contain no-repeat;box-shadow:inset 0 50px 50px -30px #07090f,inset 160px 0 120px -80px #07090f;transform:none;will-change:transform}
 .w-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,9,15,.95) 0%,rgba(7,9,15,.78) 28%,rgba(7,9,15,.1) 58%,rgba(7,9,15,0) 100%),linear-gradient(0deg,rgba(7,9,15,.95) 0%,transparent 34%)}
 .w-in{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:104px 0 230px}
 .w-in .w-text{display:flex;flex-direction:column;align-items:flex-start}
@@ -543,7 +543,7 @@ html[dir="rtl"] .w-skip,html[dir="rtl"] .w-play svg{transform:scaleX(-1)}
 }
 @media (max-width:760px){
   .w-hero{height:auto;min-height:100svh}
-  .w-scene{background-position:64% top}
+  .w-scene{background-position:right top}
   .w-hero:before{background:linear-gradient(0deg,rgba(7,9,15,.97) 0%,rgba(7,9,15,.86) 46%,rgba(7,9,15,.2) 82%)}
   .w-in{justify-content:flex-end;padding:44vh 0 20px;min-height:0}
   .w-hero h1{font-size:clamp(36px,10vw,48px)}
