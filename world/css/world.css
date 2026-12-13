@@ -481,7 +481,7 @@ html[lang="ar"] .kicker{font-size:14px;letter-spacing:0;font-family:var(--body);
 
 /* ---------- world hero: the rooftop scene, floating glass cards, journey bar, lo-fi widget ---------- */
 .w-hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;padding:0}
-.w-scene{position:absolute;inset:-3%;contain:paint;z-index:-2;background:#0b0f18 center/cover no-repeat;transform:scale(1.04);will-change:transform}
+.w-scene{position:absolute;inset:-3%;contain:paint;z-index:-2;background:#0b0f18 center 4%/cover no-repeat;transform:scale(1.04);will-change:transform}
 .w-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,9,15,.95) 0%,rgba(7,9,15,.78) 28%,rgba(7,9,15,.1) 58%,rgba(7,9,15,0) 100%),linear-gradient(0deg,rgba(7,9,15,.95) 0%,transparent 34%)}
 .w-in{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:104px 0 230px}
 .w-in .w-text{display:flex;flex-direction:column;align-items:flex-start}
